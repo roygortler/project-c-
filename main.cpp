@@ -29,7 +29,7 @@ std::string extract_url_from_request(const std::string& request) {
     std::string encoded_url = request.substr(url_start, url_end - url_start);
     std::string decoded_url = "";
 
-    // URL Decoding Logic: Convert hex-encoded characters (e.g., %3A -> :)
+
     for (size_t i = 0; i < encoded_url.length(); ++i) {
         if (encoded_url[i] == '%' && i + 2 < encoded_url.length()) {
             // Extract the two hex digits following the '%'
@@ -85,8 +85,7 @@ public:
 
 private:
     void read_request() {
-        // 'self' is a shared_ptr to 'this'. It keeps the object alive 
-        // while waiting for the asynchronous read to complete.
+
         auto self(shared_from_this());
         socket_.async_read_some(boost::asio::buffer(data_, max_length),
             [this, self](boost::system::error_code ec, std::size_t length) {
