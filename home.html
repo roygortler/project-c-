@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title> links shorten </title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #f4f4f9; padding-top: 50px; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: inline-block; }
+        input { width: 300px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #218838; }
+        #result { margin-top: 20px; font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TinyURL C++ Server</h1>
+        <input type="text" id="longUrl" placeholder="enter your link">
+        <button onclick="shortenUrl()">shorten link</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function shortenUrl() {
+            const urlInput = document.getElementById('longUrl').value;
+            const resultDiv = document.getElementById('result');
+            
+            if(!urlInput) return alert("enter link");
+
+            // שליחת הבקשה לשרת ה-C++ שלנו
+            fetch('/shorten?url=' + encodeURIComponent(urlInput))
+                .then(response => response.text())
+                .then(data => {
+                    resultDiv.innerHTML = "  your shorten link <a href='/" + data + "'>" + window.location.host + "/" + data + "</a>";
+                })
+                .catch(err => resultDiv.innerHTML = "error connecting to server");
+        }
+    </script>
+</body>
+</html>
